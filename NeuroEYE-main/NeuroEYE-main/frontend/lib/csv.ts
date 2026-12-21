@@ -1,4 +1,4 @@
-type Cell = string | number | null | undefined;
+type Cell = string | number | boolean | null | undefined;
 
 const esc = (v: Cell) => {
   if (v === null || v === undefined) return "";
@@ -8,7 +8,7 @@ const esc = (v: Cell) => {
 
 export function toCsv(rows: Record<string, Cell>[]): string {
   if (!rows.length) return "";
-  const cols = Object.keys(rows[0]);
+  const cols = [...new Set(rows.flatMap((r) => Object.keys(r)))];   // union of all rows, so no column is lost when the first row lacks some
   return [cols.join(","), ...rows.map((r) => cols.map((c) => esc(r[c])).join(","))].join("\r\n");
 }
 

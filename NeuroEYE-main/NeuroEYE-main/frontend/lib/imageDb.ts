@@ -1,14 +1,17 @@
 // Image files and thumbnails live in the browser's IndexedDB (they are far
 // too large for localStorage). Metadata lives in localStorage (see store.tsx).
+// Step 5 adds a "segmentations" store holding the per-nucleus tables (JSON objects).
 const DB_NAME = "neuroeye-images";
-type Store = "images" | "thumbs";
+type Store = "images" | "thumbs" | "segmentations";
 
 function open(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, 1);
+    const req = indexedDB.open(DB_NAME, 2);
     req.onupgradeneeded = () => {
-      req.result.createObjectStore("images");
-      req.result.createObjectStore("thumbs");
+      // create only what is missing, so existing images/thumbnails survive the upgrade
+      for (const name of ["images", "thumbs", "segmentations"]) {
+        if (!req.result.objectStoreNames.contains(name)) req.result.createObjectStore(name);
+      }
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
@@ -26,7 +29,7 @@ async function run<T>(store: Store, mode: IDBTransactionMode, fn: (s: IDBObjectS
   });
 }
 
-export const idbPut = (store: Store, key: string, value: Blob) =>
+export const idbPut = (store: Store, key: string, value: unknown) =>
   run(store, "readwrite", (s) => s.put(value, key));
 
 export const idbGet = <T = Blob>(store: Store, key: string) =>

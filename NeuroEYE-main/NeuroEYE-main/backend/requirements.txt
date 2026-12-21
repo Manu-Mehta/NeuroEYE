@@ -5,3 +5,5 @@ numpy
 pandas
 Pillow
 scipy
+scikit-image
+scikit-learn

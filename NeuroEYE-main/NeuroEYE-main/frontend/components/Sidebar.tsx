@@ -9,10 +9,15 @@ export const NAV = [
   { href: "/upload", label: "2 · Image Upload" },
   { href: "/calibration", label: "3 · Calibration" },
   { href: "/regions", label: "4 · Regions" },
-  { href: "/analysis", label: "5 · Analysis" },
-  { href: "/statistics", label: "6 · Statistics" },
-  { href: "/graphs", label: "7 · Graphs" },
-  { href: "/export", label: "8 · Export" },
+  { href: "/analysis", label: "5 · Stain Analysis" },
+  { href: "/segmentation", label: "6 · Nuclei Segmentation" },
+  { href: "/neurons", label: "7 · Neuron Classification" },
+  { href: "/pyknosis", label: "8 · Pyknosis" },
+  { href: "/morphology", label: "9 · Morphology" },
+  { href: "/pipeline", label: "10 · Batch Pipeline" },
+  { href: "/statistics", label: "11 · Statistics" },
+  { href: "/graphs", label: "12 · Graphs" },
+  { href: "/export", label: "13 · Export" },
 ];
 
 export default function Sidebar() {

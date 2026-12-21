@@ -51,3 +51,12 @@ input[type=range] { accent-color: var(--accent); }
 .tiles figure { margin: 0; background: #0b0f13; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .tiles img { width: 100%; display: block; }
 .tiles figcaption { padding: 6px 10px; font-size: 12px; color: var(--muted); }
+
+/* ---- Step 5: nuclei segmentation ---- */
+.seg-field { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.seg-field > label { min-width: 210px; color: var(--muted); font-size: 13px; }
+.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); cursor: pointer; }
+.chk input { accent-color: var(--accent); }
+.legend { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.measure.tall { max-height: 78vh; min-height: 320px; }
