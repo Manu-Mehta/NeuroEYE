@@ -1,0 +1,12 @@
+services:
+  backend:
+    build: ./backend
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      CORS_ORIGINS: http://localhost:3000
+    volumes:
+      - ./backend/outputs:/app/outputs
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [backend]
