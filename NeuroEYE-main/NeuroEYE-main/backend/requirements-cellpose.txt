@@ -1,5 +1,0 @@
-# Optional: deep-learning nuclei segmentation (Step 5). Pulls in PyTorch (~1-2 GB).
-# Install with:  pip install -r requirements-cellpose.txt
-# Without it, the app automatically uses the classical (threshold + watershed) method.
--r requirements.txt
-cellpose
