@@ -19,6 +19,7 @@ export const NAV = [
   { href: "/graphs", label: "12 · Graphs" },
   { href: "/export", label: "13 · Export" },
   { href: "/validation", label: "14 · Validation" },
+  { href: "/ihc-fluo", label: "16 · IHC / Fluorescence" },
 ];
 
 export default function Sidebar() {

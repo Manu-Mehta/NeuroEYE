@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.modules import REGISTRY
-from app.routers import calibration as calibration_router, he as he_router, images, plots as plots_router, stats as stats_router, validation as validation_router
+from app.routers import calibration as calibration_router, he as he_router, images, plots as plots_router, stats as stats_router, validation as validation_router, markers as markers_router
 
 app = FastAPI(title="NeuroEYE API", version="0.1.0")
 
@@ -24,6 +24,7 @@ app.include_router(he_router.router, prefix="/he", tags=["he"])
 app.include_router(stats_router.router, prefix="/stats", tags=["stats"])
 app.include_router(plots_router.router, prefix="/plots", tags=["plots"])
 app.include_router(validation_router.router, prefix="/validation", tags=["validation"])
+app.include_router(markers_router.router, prefix="/markers", tags=["ihc-fluo"])
 
 
 @app.get("/health")
