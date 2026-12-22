@@ -185,6 +185,24 @@ Page **11 · Statistics** (`frontend/app/statistics`), backend `backend/app/modu
 
 Only numpy, pandas and scipy are used (no new dependency). API: `POST /stats/analyze`, `GET /stats/info`.
 
+## Step 12: graphs with significance
+
+Page **12 · Graphs** (`frontend/app/graphs`), backend `backend/app/modules/plots/figures.py`, API `backend/app/routers/plots.py`.
+
+- **Box-and-whisker** (main plot) with every animal as a dot and **significance brackets** (stars between compared groups), **bar chart** (mean ± SEM) with dots,
+  **violin**, **histogram + KDE** of a nuclear feature (area, intensity, shape ...) per group, **pie** of normal vs pyknotic nuclei per group, and a
+  **region × group heatmap** (e.g. % pyknotic).
+- The group plots use the same rule as Step 11: **one value per animal** (ROIs averaged), and the brackets come from the same test selection (automatic or your override;
+  Tukey / Games-Howell / Dunn adjusted p for 3+ groups). The test used and the reason are shown under the figure. Histogram and pie pool nuclei across animals, so they
+  describe distributions and are not meant for tests (a note says so).
+- Controls: parameter (or nuclear feature), region (one region or all), region level (each ROI label or pooled Hippocampus), groups to show, **group colours**, font size,
+  figure size, title, axis labels (units are suggested from the parameter name, e.g. `_percent` -> (%), `_um2` -> (µm²)), bins, "ns" brackets, test, correction.
+  Group names follow the names in Project Setup, so renamed groups appear renamed.
+- **Download** each figure as PNG (300 dpi), SVG or PDF. Figures are drawn on the server with matplotlib, so the preview and the downloads are identical.
+- Histogram and pie need the nuclei stored in the browser: press *Load nuclei data* on those tabs (images need an animal ID and Step 5 / Step 7 results).
+
+New backend dependency: `matplotlib` (`pip install -r backend/requirements.txt`). API: `POST /plots/render`, `GET /plots/info`.
+
 ## Roadmap
 Step 1 scaffold -> 2 groups & upload -> 3 calibration -> 4 stain -> 5 segmentation -> 6 neurons -> 7 pyknosis -> 8 morphology -> 9 regions ->
-10 pipeline -> **11 stats (done)** -> 12 graphs -> 13 export -> 14 validation.
+10 pipeline -> 11 stats -> **12 graphs (done)** -> 13 export -> 14 validation.
